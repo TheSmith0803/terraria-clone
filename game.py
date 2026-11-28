@@ -20,6 +20,7 @@ from scripts.console import Console
 from scripts.objects import InteractableObjects, Chest
 from scripts.debugger import Debugger
 from scripts.items import *
+import cProfile
 
 class Game:
     def __init__(self):

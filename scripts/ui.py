@@ -20,6 +20,8 @@ class UI:
 
         self.selected = 0
 
+        self.font = pygame.font.SysFont('Consolas', 8)
+
     def update(self, event):
         #update hotbar selection
         if event.type == pygame.MOUSEWHEEL:
@@ -57,8 +59,8 @@ class UI:
                 surf.blit(pygame.transform.scale_by(self.images[1], 2), (self.hotbar_origin[0] + pos, self.hotbar_origin[1]))
             else:
                 surf.blit(pygame.transform.scale_by(self.images[0], 2), (self.hotbar_origin[0] + pos, self.hotbar_origin[1]))
-            font = pygame.font.SysFont('Consolas', 8)
-            text_surf = font.render(str(slot_num), True, (255, 255, 255))
+            
+            text_surf = self.font.render(str(slot_num), True, (255, 255, 255))
             text_rect = text_surf.get_rect()
             text_rect.topleft = (self.hotbar_origin[0] + pos + 3, self.hotbar_origin[1] + 3)
             surf.blit(text_surf, text_rect)
