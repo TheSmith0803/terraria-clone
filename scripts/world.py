@@ -46,7 +46,7 @@ class World:
         self.start_pos = (0, 0)
         self.map_size_str = map_size
         self.objects = []
-        self.time = 1200
+        self.time = 1440
         self.biome = BiomeType.OVERWORLD
 
         #tile size of world
@@ -288,6 +288,10 @@ class World:
     def get_tile_pos_world(pos) -> list [int, int]:
         pass
 
+class Sky:
+    def __init__(self):
+        pass
+
 class WorldObject:
     def __init__(self):
         pass
@@ -303,3 +307,5 @@ class Bush(WorldObject):
 class Grass(WorldObject):
     def __init__(self):
         pass
+
+

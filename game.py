@@ -87,7 +87,7 @@ class Game:
         }
         
         self.tilemap = Tilemap(self)
-        self.world = World(self, 'small', self.tilemap)
+        self.world = World(self, 'medium', self.tilemap)
 
         if os.path.exists("map.dig"):
             print("loading world")
@@ -177,7 +177,7 @@ class Game:
             
             self.world.update()
             self.spawner.spawn()
-            self.spawner.distance_check()
+            self.spawner.despawn_check()
             #print(self.player.velocity, self.player.pos)
             #print(self.player.velocity)
             #print(self.player.pos)

@@ -32,6 +32,8 @@ class PhysicsEntity:
 
         self.flip = False
 
+        self.entity_rect = self.rect()   
+
     def rect(self):
         return pygame.FRect(*self.pos, *self.size)
 
@@ -196,7 +198,6 @@ class Player(PhysicsEntity):
             self.frames += 1
             if self.frames % self.health_regen_rate == 0: # 90 frames (every second and a half)
                 self.health += 1
-                print(self.health)
 
         if self.frames > 100000:
             self.frames = 1
@@ -324,8 +325,8 @@ class Slime(PhysicsEntity):
         if not self.collisions['down'] and not self.dead:
             self.animation.frame = 0
 
-        random_jump = random.randint(1, 500)
-        if random_jump == 500 and not self.dead:
+        random_jump = random.randint(1, 400)
+        if random_jump == 400 and not self.dead:
             self.boing()
 
     def render(self, surf, offset=(0, 0)):
