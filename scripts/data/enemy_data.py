@@ -5,5 +5,6 @@ ENEMY_DATA = {
         'damage': 15,
         'pushback': 5,
         'attack_cooldownn': 120,
+        'activate_distance': 10, #in tiles
     }
 }

@@ -47,9 +47,9 @@ class Game:
             'player\\run': Animation(load_images('assets\\entities\\player\\run'), img_dur=5),
 
             'green_slime': load_image('assets\\entities\\enemies\\green_slime\\green_slime.png'),
-            'green_slime\\idle': Animation(load_images('assets\\entities\\enemies\\green_slime\\idle')),
-            'green_slime\\pre_attack': Animation(load_images('assets\\entities\\enemies\\green_slime\\pre_attack')),
-            'green_slime\\death': Animation(load_images('assets\\entities\\enemies\\green_slime\\death'), img_dur=3, loop=False),
+            'green_slime\\idle': Animation(load_images('assets\\entities\\enemies\\green_slime\\idle', alpha=180)),
+            'green_slime\\pre_attack': Animation(load_images('assets\\entities\\enemies\\green_slime\\pre_attack', alpha=180), img_dur=3, loop=False),
+            'green_slime\\death': Animation(load_images('assets\\entities\\enemies\\green_slime\\death', alpha=180), img_dur=3, loop=False),
         }
 
         self.ui_assets = {
@@ -87,7 +87,7 @@ class Game:
         }
         
         self.tilemap = Tilemap(self)
-        self.world = World(self, 'medium', self.tilemap)
+        self.world = World(self, 'small', self.tilemap)
 
         if os.path.exists("map.dig"):
             print("loading world")

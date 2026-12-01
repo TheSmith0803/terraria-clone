@@ -58,7 +58,7 @@ class Input:
                 sys.exit()
                 self.running = False
 
-            if event.key == K_w:
+            if event.key == K_w and  self.player.collisions['down']:
                 self.player.velocity[1] = -self.player.jump_power
                 print("poop")
             

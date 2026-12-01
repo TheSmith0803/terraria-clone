@@ -1,12 +1,14 @@
 import os
 import pygame
+import math
 
-def load_image(path):
+def load_image(path, alpha=255):
     img = pygame.image.load(path).convert()
     img.set_colorkey((0,0,0,0))
+    img.set_alpha(alpha)
     return img
 
-def load_images(path, numeric=False):
+def load_images(path, numeric=False, alpha=255):
     imgs = []
     if numeric:
         sorted_paths = []
@@ -16,13 +18,25 @@ def load_images(path, numeric=False):
         sorted_paths.sort(key=lambda f: int(os.path.splitext(f)[0]))
         for img in sorted_paths:
             #print(img)
-            imgs.append(load_image(os.path.abspath(os.path.join(path, img))))
+            imgs.append(load_image(os.path.abspath(os.path.join(path, img)), alpha))
 
     else:
         for img in os.listdir(path):
-            imgs.append(load_image(os.path.abspath(os.path.join(path, img))))
+            imgs.append(load_image(os.path.abspath(os.path.join(path, img)), alpha))
         
     return imgs
+
+def point_to_point_dist(point1, point2):
+    """get the vector distance from one point to another"""
+
+    if type(point1) not in (list, tuple): raise ValueError("Cannot do that.")
+    if type(point2) not in (list, tuple): raise ValueError("Cannot do that.")
+
+    if len(point1) != 2 or len(point2) != 2: raise ValueError("Cannot do that either.")
+
+    return math.hypot(point1[0]-point2[0], point1[1]-point2[1]) #this is the magnitude of the created vector
+
+print(point_to_point_dist([3,4], [1,2]))
 
 class Animation:
     def __init__(self, images, img_dur=5, loop=True):

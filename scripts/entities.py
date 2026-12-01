@@ -2,6 +2,7 @@ import pygame
 import random
 
 from .physics import swept_aabb
+from .utilities import point_to_point_dist
 from .items import *
 from .inventory import Inventory
 from .data.enemy_data import *
@@ -292,23 +293,34 @@ class Slime(PhysicsEntity):
 
         self.damage_cooldown = 0
         self.damage_wait_time = ENEMY_DATA[self.entity_name]['attack_cooldownn']
+        self.activate_distance = ENEMY_DATA[self.entity_name]['activate_distance']
 
         self.is_enemy = True
         #super fun enemy attributes
         self.health   = ENEMY_DATA[self.entity_name]['health']
         self.damage   = ENEMY_DATA[self.entity_name]['damage']
         self.pushback = ENEMY_DATA[self.entity_name]['pushback']
-        self.friction = 5
+        self.friction = 15
 
         if inventory is not None:
             self.inventory = inventory
 
         self.pos = pos
 
-    def boing(self):
+    def boing(self, dir=None):
         if self.collisions['down']:
-            self.velocity[1] -= random.randint(75, 150)
-            self.velocity[0] += random.choice([random.randint(-100, -50), random.randint(50, 100)])
+            
+            if dir == 'left':
+                self.velocity[1] -= random.randint(100, 200)
+                self.velocity[0] -= 175
+                print(self.velocity[0], self.velocity[1])
+            elif dir == 'right':
+                self.velocity[1] -= random.randint(100, 200)
+                self.velocity[0] += 175
+                print(self.velocity[0], self.velocity[1])
+            else: 
+                self.velocity[1] -= random.randint(75, 150)
+                self.velocity[0] += random.choice([random.randint(-100, -50), random.randint(50, 100)])
 
     def update(self):
         super().update()
@@ -325,9 +337,28 @@ class Slime(PhysicsEntity):
         if not self.collisions['down'] and not self.dead:
             self.animation.frame = 0
 
-        random_jump = random.randint(1, 400)
-        if random_jump == 400 and not self.dead:
-            self.boing()
+        
+        #player check and attack sequence
+        dist_to_player = round(point_to_point_dist(self.entity_rect.center, self.game.player.entity_rect.center)) // 16
+        if dist_to_player < 15 and self.collisions['down']:
+            random_attack = random.randint(1,50)
+            if random_attack == 5:
+                self.set_animation('pre_attack')
+            if self.animation.done:
+                print('boing')
+                if self.pos[0] - self.game.player.pos[0] > 0:
+                    print('left')
+                    self.boing('left')
+                elif self.pos[0] - self.game.player.pos[0] < 0:
+                    print('right')
+                    self.boing('right')
+                else:
+                    self.boing()
+                self.set_animation('idle')
+        else:
+            random_jump = random.randint(1, 400)
+            if random_jump == 400 and not self.dead:
+                self.boing()
 
     def render(self, surf, offset=(0, 0)):
 
