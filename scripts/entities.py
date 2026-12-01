@@ -340,7 +340,7 @@ class Slime(PhysicsEntity):
         
         #player check and attack sequence
         dist_to_player = round(point_to_point_dist(self.entity_rect.center, self.game.player.entity_rect.center)) // 16
-        if dist_to_player < 15 and self.collisions['down']:
+        if dist_to_player < 15 and self.collisions['down'] and not self.dead:
             random_attack = random.randint(1,50)
             if random_attack == 5:
                 self.set_animation('pre_attack')
